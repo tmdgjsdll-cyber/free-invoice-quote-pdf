@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>무료 견적서·거래명세표 PDF 생성기 | 설치 없이 브라우저에서 바로 인쇄·저장</title>
+<meta name="description" content="회원가입·설치 없이 브라우저에서 무료로 견적서와 거래명세표를 작성하고 A4로 인쇄하거나 PDF로 저장하세요. 품목별 공급가액·부가세 자동계산, 도장·직인 만들기, 임시저장 지원. 입력 정보는 서버로 전송되지 않습니다.">
+<meta name="keywords" content="무료 견적서, 견적서 양식, 견적서 PDF, 거래명세표, 거래명세표 양식, 무료 거래명세표, 견적서 자동계산, 부가세 계산, 직인 만들기">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tmdgjsdll-cyber.github.io/free-invoice-quote-pdf/">
+<meta name="google-adsense-account" content="ca-pub-4256517596046842">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="무료 견적서 메이커">
+<meta property="og:title" content="무료 견적서·거래명세표 PDF 생성기">
+<meta property="og:description" content="브라우저에서 바로 작성하고 A4 인쇄·PDF 저장. 공급가액·부가세 자동계산, 도장 업로드, 임시저장까지 무료.">
+<meta property="og:url" content="https://tmdgjsdll-cyber.github.io/free-invoice-quote-pdf/">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4256517596046842" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "무료 견적서·거래명세표 PDF 생성기",
+  "url": "https://tmdgjsdll-cyber.github.io/free-invoice-quote-pdf/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (웹 브라우저)",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "inLanguage": "ko",
+  "description": "브라우저에서 무료로 견적서와 거래명세표를 작성하고 A4 인쇄·PDF 저장하는 도구. 품목별 공급가액·세액 자동계산, 부가세 포함/별도 전환, 도장·직인 생성, 임시저장."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "견적서와 거래명세표는 무엇이 다른가요?", "acceptedAnswer": { "@type": "Answer", "text": "견적서는 거래 성사 전에 가격과 조건을 제시하는 문서이고, 거래명세표는 물건이나 서비스를 실제로 공급한 뒤 거래 내역과 금액을 정산·확인하기 위해 주고받는 문서입니다. 이 도구에서는 상단 버튼 한 번으로 두 양식을 서로 바꿔 인쇄할 수 있습니다." } },
+    { "@type": "Question", "name": "부가세 포함 금액과 별도 금액은 어떻게 계산되나요?", "acceptedAnswer": { "@type": "Answer", "text": "부가세 별도(과세) 금액은 공급가액의 10%를 세액으로 더합니다. 단가에 부가세가 포함된 경우에는 입력 금액을 1.1로 나눈 금액이 공급가액이고, 원래 금액과의 차액이 세액입니다. 이 도구는 두 방식을 토글로 전환하며 원 단위에서 반올림합니다." } },
+    { "@type": "Question", "name": "PDF로 저장하려면 어떻게 해야 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "문서 작성 후 '인쇄 / PDF 저장' 버튼을 누르면 브라우저 인쇄 창이 열립니다. 대상(프린터)에서 'PDF로 저장'을 선택하고 용지 크기 A4, 여백 '기본값 또는 없음'으로 저장하세요. 크롬·엣지·웨일 모두 같은 방식으로 저장할 수 있습니다." } },
+    { "@type": "Question", "name": "입력한 회사 정보와 거래처 정보는 안전한가요?", "acceptedAnswer": { "@type": "Answer", "text": "모든 계산과 저장은 이용자의 브라우저 안에서만 처리되며 서버로 전송되지 않습니다. 임시저장 데이터는 지금 사용하는 브라우저의 localStorage에만 보관되므로, 다른 기기나 다른 브라우저에서는 보이지 않습니다." } },
+    { "@type": "Question", "name": "도장이나 서명 이미지는 어떻게 넣나요?", "acceptedAnswer": { "@type": "Answer", "text": "공급자 도장 영역에서 PNG·JPG 도장 이미지를 업로드하거나, 회사명을 입력해 빨간 원형 텍스트 직인을 자동으로 만들 수 있습니다. 도장은 인쇄 문서의 공급자 서명란에만 표시됩니다." } },
+    { "@type": "Question", "name": "작성 중인 견적서를 나중에 다시 불러올 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 입력 내용은 자동으로 브라우저에 임시저장되며, '불러오기' 버튼으로 되살릴 수 있습니다. JSON 내보내기로 파일로 백업하거나 다른 기기에서 JSON 가져오기로 불러올 수도 있습니다." } },
+    { "@type": "Question", "name": "사업자등록번호나 세금계산서 발행에도 쓸 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "이 도구는 견적서·거래명세표 양식을 인쇄·PDF로 만드는 보조 도구입니다. 세금계산서 발행이나 국세청 홈택스 신고는 별도의 정식 절차로 진행해야 하며, 발급된 문서의 법적 효력은 거래 당사자 간 확인과 날인이 기준입니다." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header no-print">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">견</span>
+      <span>무료 견적서 메이커</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#tool">견적서 만들기</a>
+      <a href="guide.html">작성 가이드</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="about.html">소개</a>
+      <a href="contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero no-print">
+  <div class="container hero-inner">
+    <span class="eyebrow">100% 무료 · 서버 전송 없음 · 회원가입 불필요</span>
+    <h1>무료 견적서·거래명세표 PDF 생성기</h1>
+    <p class="lead">품명·수량·단가만 입력하면 공급가액과 부가세가 자동 계산되고, A4 양식으로 바로 인쇄하거나 PDF로 저장할 수 있습니다. 견적서와 거래명세표는 버튼 한 번으로 전환됩니다.</p>
+    <ul class="hero-points">
+      <li>✓ 부가세 포함/별도 자동 계산</li>
+      <li>✓ 도장 이미지 업로드 · 텍스트 직인 생성</li>
+      <li>✓ 자동 임시저장 · JSON 백업</li>
+      <li>✓ A4 인쇄 최적화</li>
+    </ul>
+  </div>
+</section>
+
+<main class="container">
+
+  <!-- ===== 광고 자리 (AdSense 승인 후 활성화) =====
+  <div class="ad-slot no-print">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4256517596046842" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+  ================================================= -->
+
+  <section class="section tool-section" id="tool">
+    <div class="toolbar card no-print" role="toolbar" aria-label="문서 도구">
+      <div class="segmented" role="tablist" aria-label="문서 종류">
+        <button type="button" id="btnTypeQuote" class="active" role="tab" aria-selected="true" data-type="quote">견적서</button>
+        <button type="button" id="btnTypeStatement" role="tab" aria-selected="false" data-type="statement">거래명세표</button>
+      </div>
+      <button type="button" class="btn btn-primary" id="btnPrint">🖨 인쇄 / PDF 저장</button>
+      <span class="toolbar-spacer"></span>
+      <span class="save-status" id="saveStatus" aria-live="polite">자동 임시저장 켜짐</span>
+      <button type="button" class="btn" id="btnSave">임시저장</button>
+      <button type="button" class="btn" id="btnLoad">불러오기</button>
+      <button type="button" class="btn" id="btnExport">JSON 내보내기</button>
+      <label class="btn file-btn">JSON 가져오기<input type="file" id="fileImport" accept="application/json,.json"></label>
+      <button type="button" class="btn" id="btnExample">예시 채우기</button>
+      <button type="button" class="btn btn-danger" id="btnReset">초기화</button>
+    </div>
+
+    <div class="workspace">
+      <!-- ============ 편집 영역 ============ -->
+      <section class="editor card no-print" aria-label="문서 입력">
+        <fieldset class="fieldset">
+          <legend>공급자 정보 (내 회사)</legend>
+          <div class="grid-2">
+            <div class="field"><label for="supName">상호(회사명)</label><input type="text" id="supName" placeholder="예: 대한정밀(주)" autocomplete="organization"></div>
+            <div class="field"><label for="supCeo">대표자</label><input type="text" id="supCeo" placeholder="예: 홍길동" autocomplete="name"></div>
+            <div class="field"><label for="supBiz">사업자등록번호</label><input type="text" id="supBiz" placeholder="123-45-67890" inputmode="numeric"></div>
+            <div class="field"><label for="supTel">전화번호</label><input type="text" id="supTel" placeholder="031-123-4567" inputmode="tel"></div>
+            <div class="field span-2"><label for="supAddr">주소</label><input type="text" id="supAddr" placeholder="경기도 안산시 단원구 ..." autocomplete="street-address"></div>
+            <div class="field span-2"><label for="supEmail">이메일</label><input type="text" id="supEmail" placeholder="sales@example.com" inputmode="email"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>공급받는자 정보 (거래처)</legend>
+          <div class="grid-2">
+            <div class="field"><label for="cliName">상호(회사명)</label><input type="text" id="cliName" placeholder="예: 행복제조(주)"></div>
+            <div class="field"><label for="cliCeo">대표자</label><input type="text" id="cliCeo" placeholder="예: 김거래"></div>
+            <div class="field"><label for="cliBiz">사업자등록번호</label><input type="text" id="cliBiz" placeholder="234-56-78901" inputmode="numeric"></div>
+            <div class="field"><label for="cliTel">전화번호</label><input type="text" id="cliTel" placeholder="02-123-4567" inputmode="tel"></div>
+            <div class="field span-2"><label for="cliAddr">주소</label><input type="text" id="cliAddr" placeholder="서울특별시 ..."></div>
+            <div class="field span-2"><label for="cliEmail">이메일</label><input type="text" id="cliEmail" placeholder="buyer@example.com" inputmode="email"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>문서 정보</legend>
+          <div class="grid-2">
+            <div class="field"><label for="metaNumber">견적번호 / 거래번호</label><input type="text" id="metaNumber" placeholder="Q-2026-001"></div>
+            <div class="field"><label for="metaDate">작성일</label><input type="date" id="metaDate"></div>
+            <div class="field" id="fieldValidUntil"><label for="metaValid">견적 유효기간</label><input type="date" id="metaValid"></div>
+            <div class="field"><label for="metaPayment">결제조건</label><input type="text" id="metaPayment" placeholder="예: 납품일로부터 30일 현금"></div>
+            <div class="field span-2"><label for="metaNotes">비고 / 특약사항</label><textarea id="metaNotes" placeholder="예: 운송비 포함, 상기 금액은 부가세 별도입니다."></textarea></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>품목</legend>
+          <div class="vat-toggle" style="margin-bottom:10px;">
+            <label class="switch" for="vatIncluded">
+              <input type="checkbox" id="vatIncluded">
+              <span class="switch-track" aria-hidden="true"></span>
+              <span>단가에 부가세 포함 (끄면: 부가세 별도)</span>
+            </label>
+          </div>
+          <div class="items-scroll">
+            <table class="items-editor" aria-label="품목 입력">
+              <thead>
+                <tr>
+                  <th style="width:20%">품명</th>
+                  <th style="width:16%">규격</th>
+                  <th style="width:11%" class="num">수량</th>
+                  <th style="width:20%" class="num">단가(원)</th>
+                  <th class="num">공급가액</th>
+                  <th class="num">세액</th>
+                  <th style="width:14%">비고</th>
+                  <th style="width:30px"></th>
+                </tr>
+              </thead>
+              <tbody id="itemsEditor"></tbody>
+            </table>
+          </div>
+          <div class="items-actions">
+            <button type="button" class="btn btn-sm" id="btnAddRow">+ 품목 행 추가</button>
+            <span class="hint">수량·단가를 입력하면 공급가액과 세액이 자동 계산됩니다.</span>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>도장 / 직인</legend>
+          <div class="stamp-panel">
+            <div class="stamp-preview" id="stampPreview"><span class="empty">도장<br>없음</span></div>
+            <div class="stamp-controls">
+              <div class="stamp-row">
+                <input type="text" id="stampText" placeholder="직인에 새길 이름 (예: 대한정밀 주식회사)" aria-label="직인 문구">
+                <button type="button" class="btn btn-sm" id="btnMakeStamp">텍스트 직인 만들기</button>
+              </div>
+              <div class="stamp-row">
+                <label class="btn btn-sm file-btn">도장 이미지 업로드 (PNG/JPG)<input type="file" id="fileStamp" accept="image/png,image/jpeg,image/webp"></label>
+                <button type="button" class="btn btn-sm btn-ghost btn-danger" id="btnRemoveStamp">도장 제거</button>
+              </div>
+              <p class="note">이미지는 브라우저에서만 처리됩니다. 흰 배경 도장도 인쇄 시 배경이 지워지듯 겹쳐집니다.</p>
+            </div>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- ============ A4 미리보기 ============ -->
+      <section class="preview-wrap" aria-label="A4 미리보기">
+        <div class="preview-head no-print">
+          <span>A4 미리보기 (실제 인쇄 비율)</span>
+          <span id="fitInfo"></span>
+        </div>
+        <div class="preview-stage" id="previewStage">
+          <div class="preview-sizer" id="previewSizer">
+            <article class="paper" id="paper" aria-label="문서 미리보기">
+              <div class="doc-title" id="pDocTitle">견 적 서</div>
+              <div class="doc-topline">
+                <span><b id="pNumberLabel">견적번호</b> : <span id="pNumber">Q-2026-001</span></span>
+              </div>
+
+              <div class="party-grid">
+                <div class="party-box">
+                  <div class="party-head">공 급 자</div>
+                  <table class="party-table">
+                    <tbody>
+                      <tr><th>상호</th><td id="pSupName" class="empty-cell">-</td></tr>
+                      <tr><th>대표자</th><td id="pSupCeo" class="empty-cell">-</td></tr>
+                      <tr><th>사업자등록번호</th><td id="pSupBiz" class="empty-cell">-</td></tr>
+                      <tr><th>주소</th><td id="pSupAddr" class="empty-cell">-</td></tr>
+                      <tr><th>연락처</th><td id="pSupTel" class="empty-cell">-</td></tr>
+                      <tr><th>이메일</th><td id="pSupEmail" class="empty-cell">-</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="party-box">
+                  <div class="party-head">공급받는자</div>
+                  <table class="party-table">
+                    <tbody>
+                      <tr><th>상호</th><td id="pCliName" class="empty-cell">-</td></tr>
+                      <tr><th>대표자</th><td id="pCliCeo" class="empty-cell">-</td></tr>
+                      <tr><th>사업자등록번호</th><td id="pCliBiz" class="empty-cell">-</td></tr>
+                      <tr><th>주소</th><td id="pCliAddr" class="empty-cell">-</td></tr>
+                      <tr><th>연락처</th><td id="pCliTel" class="empty-cell">-</td></tr>
+                      <tr><th>이메일</th><td id="pCliEmail" class="empty-cell">-</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="doc-meta">
+                <div class="cell"><b>작성일</b><span id="pDate">-</span></div>
+                <div class="cell" id="pValidCell"><b id="pValidLabel">견적 유효기간</b><span id="pValid">-</span></div>
+                <div class="cell"><b>결제조건</b><span id="pPayment">-</span></div>
+              </div>
+
+              <table class="items-table">
+                <colgroup>
+                  <col class="col-no"><col class="col-name"><col class="col-spec"><col class="col-qty">
+                  <col class="col-price"><col class="col-supply"><col class="col-tax"><col class="col-note">
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th>No.</th>
+                    <th>품명</th>
+                    <th>규격</th>
+                    <th>수량</th>
+                    <th>단가</th>
+                    <th>공급가액</th>
+                    <th>세액</th>
+                    <th>비고</th>
+                  </tr>
+                </thead>
+                <tbody id="pItems"></tbody>
+              </table>
+
+              <div class="totals">
+                <div class="totals-row">
+                  <div class="lab">공급가액 합계</div>
+                  <div class="val" id="pSumSupply">0</div>
+                  <div class="lab">세액 합계</div>
+                  <div class="val" id="pSumTax">0</div>
+                  <div class="lab">부가세</div>
+                  <div class="val" id="pVatNote">별도 (10%)</div>
+                </div>
+                <div class="grand-row">
+                  <span class="grand-label">합계금액</span>
+                  <span class="grand-amount" id="pGrand">₩ 0</span>
+                </div>
+                <div class="grand-word" id="pGrandWord">금 영 원정</div>
+              </div>
+
+              <div class="doc-bottom">
+                <div class="doc-notes">
+                  <div class="note-title">비고 / 특약사항</div>
+                  <div class="note-body" id="pNotes">-</div>
+                  <p class="doc-closing" id="pClosing">상기 금액을 견적합니다.</p>
+                </div>
+                <div class="stamp-box">
+                  <div class="stamp-frame">
+                    <span class="stamp-label">공급자</span>
+                    <img id="pStampImg" alt="공급자 도장" hidden>
+                  </div>
+                  <div>공급자 서명·날인</div>
+                </div>
+              </div>
+
+              <div class="doc-footer-line">
+                <span id="pFootLeft">무료 견적서·거래명세표 메이커에서 작성</span>
+                <span id="pFootRight"></span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ===== 광고 자리 2 =====
+  <div class="ad-slot no-print">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4256517596046842" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+  ============================== -->
+
+  <section class="section no-print" id="guide-preview">
+    <h2 class="section-title">견적서·거래명세표, 이렇게 쓰세요</h2>
+    <p class="section-sub">현장과 온라인 판매에서 자주 묻는 내용만 모았습니다.</p>
+    <div class="guide-grid">
+      <article class="guide-card card">
+        <h3>견적서 vs 거래명세표 차이</h3>
+        <p>견적서는 <strong>거래 전</strong> 제시하는 가격·조건 문서이고, 거래명세표는 <strong>공급 후</strong> 실제 납품 내역과 금액을 확인·정산하는 문서입니다. 같은 품목을 두 양식으로 각각 출력할 수 있습니다.</p>
+        <a class="more" href="guide.html#difference">자세히 보기 →</a>
+      </article>
+      <article class="guide-card card">
+        <h3>부가세 계산, 헷갈리지 않게</h3>
+        <p>부가세 별도면 <strong>공급가액 × 10%</strong>가 세액입니다. 단가에 부가세가 포함돼 있으면 <strong>금액 ÷ 1.1</strong>이 공급가액이고, 차액이 세액입니다. 토글 하나로 두 방식을 바꿔 계산합니다.</p>
+        <a class="more" href="guide.html#vat">계산 예시 보기 →</a>
+      </article>
+      <article class="guide-card card">
+        <h3>PDF로 깔끔하게 저장하기</h3>
+        <p>인쇄 버튼을 누른 뒤 대상에서 <strong>'PDF로 저장'</strong>을 고르고 A4·여백 없음으로 저장하세요. 문서 외의 버튼과 안내는 인쇄에서 자동으로 빠집니다.</p>
+        <a class="more" href="guide.html#print">인쇄 설정 보기 →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section no-print" id="faq">
+    <h2 class="section-title">자주 묻는 질문 (FAQ)</h2>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>견적서와 거래명세표는 무엇이 다른가요?</summary>
+        <div class="faq-a"><p>견적서는 거래가 성사되기 전에 가격과 조건을 제시하는 문서이고, 거래명세표는 물건이나 서비스를 실제로 공급한 뒤 거래 내역과 금액을 정산·확인하기 위해 주고받는 문서입니다. 이 도구에서는 상단 버튼 한 번으로 두 양식을 서로 바꿔 인쇄할 수 있습니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>부가세 포함 금액과 별도 금액은 어떻게 계산되나요?</summary>
+        <div class="faq-a"><p>부가세 별도(과세) 금액은 공급가액의 10%를 세액으로 더합니다. 단가에 부가세가 포함된 경우에는 입력 금액을 1.1로 나눈 금액이 공급가액이고, 원래 금액과의 차액이 세액입니다. 이 도구는 두 방식을 토글로 전환하며 원 단위에서 반올림합니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>PDF로 저장하려면 어떻게 해야 하나요?</summary>
+        <div class="faq-a"><p>문서 작성 후 '인쇄 / PDF 저장' 버튼을 누르면 브라우저 인쇄 창이 열립니다. 대상(프린터)에서 'PDF로 저장'을 선택하고 용지 크기 A4, 여백 '기본값 또는 없음'으로 저장하세요. 크롬·엣지·웨일 모두 같은 방식으로 저장할 수 있습니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>입력한 회사 정보와 거래처 정보는 안전한가요?</summary>
+        <div class="faq-a"><p>모든 계산과 저장은 이용자의 브라우저 안에서만 처리되며 서버로 전송되지 않습니다. 임시저장 데이터는 지금 사용하는 브라우저의 localStorage에만 보관되므로, 다른 기기나 다른 브라우저에서는 보이지 않습니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>도장이나 서명 이미지는 어떻게 넣나요?</summary>
+        <div class="faq-a"><p>공급자 도장 영역에서 PNG·JPG 도장 이미지를 업로드하거나, 회사명을 입력해 빨간 원형 텍스트 직인을 자동으로 만들 수 있습니다. 도장은 인쇄 문서의 공급자 서명란에만 표시됩니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>작성 중인 견적서를 나중에 다시 불러올 수 있나요?</summary>
+        <div class="faq-a"><p>네. 입력 내용은 자동으로 브라우저에 임시저장되며, '불러오기' 버튼으로 되살릴 수 있습니다. JSON 내보내기로 파일로 백업하거나 다른 기기에서 JSON 가져오기로 불러올 수도 있습니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>사업자등록번호나 세금계산서 발행에도 쓸 수 있나요?</summary>
+        <div class="faq-a"><p>이 도구는 견적서·거래명세표 양식을 인쇄·PDF로 만드는 보조 도구입니다. 세금계산서 발행이나 국세청 홈택스 신고는 별도의 정식 절차로 진행해야 하며, 발급된 문서의 법적 효력은 거래 당사자 간 확인과 날인이 기준입니다.</p></div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer no-print">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">무료 견적서 메이커</div>
+        <div>브라우저에서 바로 쓰는 무료 견적서·거래명세표 작성 도구</div>
+      </div>
+      <nav class="footer-links" aria-label="바닥글 메뉴">
+        <a href="index.html#tool">견적서 만들기</a>
+        <a href="guide.html">작성 가이드</a>
+        <a href="about.html">소개</a>
+        <a href="contact.html">문의</a>
+        <a href="privacy.html">개인정보처리방침</a>
+      </nav>
+    </div>
+    <div class="footer-note">
+      본 사이트의 도구는 입력한 정보를 서버로 전송하지 않으며, 모든 계산과 저장은 이용자의 브라우저에서만 이루어집니다. 문서 양식은 일반적인 거래 관행을 참고한 예시이며, 실제 거래·세무 신고 시에는 관련 법령과 거래처 요구 양식을 확인하세요.<br>
+      © 2026 무료 견적서 메이커 · 본 사이트는 Google AdSense 광고를 게재할 수 있습니다.
+    </div>
+  </div>
+</footer>
+
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
