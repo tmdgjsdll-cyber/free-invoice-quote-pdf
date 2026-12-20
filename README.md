@@ -2,7 +2,7 @@
 
 브라우저에서 바로 작성하고 A4로 인쇄하거나 PDF로 저장하는 무료 정적 웹 도구입니다. 설치·회원가입·서버 전송이 없으며 모든 계산과 임시저장은 이용자의 브라우저에서만 처리됩니다.
 
-**라이브 주소:** https://tmdgjsdll-cyber.github.io/free-invoice-quote-pdf/
+**라이브 주소:** https://doc.rttp.kr/
 
 ## 주요 기능
 

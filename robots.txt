@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tmdgjsdll-cyber.github.io/free-invoice-quote-pdf/sitemap.xml
+Sitemap: https://doc.rttp.kr/sitemap.xml
