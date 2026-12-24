@@ -13,6 +13,8 @@
   var META_FIELDS = { number: "metaNumber", date: "metaDate", validUntil: "metaValid", payment: "metaPayment", notes: "metaNotes" };
 
   var $ = function (id) { return document.getElementById(id); };
+  function t(key, params) { return window.t ? window.t(key, params) : key; }
+  function isEn() { return !!(window.RTTP_I18N && window.RTTP_I18N.isEn && window.RTTP_I18N.isEn()); }
 
   function uid() {
     return "it_" + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
@@ -62,6 +64,42 @@
   };
   var PARTY_LABELS_KO = { name: "상호", ceo: "대표자", biz: "사업자등록번호", addr: "주소", tel: "연락처", email: "이메일" };
   var PARTY_LABELS_EN = { name: "Company", ceo: "Representative", biz: "Business No.", addr: "Address", tel: "Phone", email: "Email" };
+
+  var TYPE_LABELS_EN = {
+    quote: {
+      number: "Quote No.", date: "Issue Date", valid: "Valid Until", payment: "Payment Terms", notes: "Notes / Special Terms",
+      supLegend: "Supplier Information (My Company)", cliLegend: "Customer Information (Client)",
+      numberPh: "Q-2026-001", notesPh: "e.g. Shipping included. Prices exclude VAT.", exampleBtn: "Fill example"
+    },
+    statement: {
+      number: "Statement No.", date: "Issue Date", valid: "Delivery / Transaction Date", payment: "Payment Terms", notes: "Notes / Special Terms",
+      supLegend: "Supplier Information (My Company)", cliLegend: "Customer Information (Client)",
+      numberPh: "2026-001", notesPh: "e.g. Shipping included. Prices exclude VAT.", exampleBtn: "Fill example"
+    },
+    po: {
+      number: "PO No.", date: "Order Date", valid: "Requested Delivery Date", payment: "Payment Terms", notes: "Notes / Delivery Location & Terms",
+      supLegend: "Buyer Information (My Company)", cliLegend: "Supplier Information (Vendor)",
+      numberPh: "PO-2026-001", notesPh: "e.g. Delivery to: Seoul ... / Shipping included. Prices exclude VAT.", exampleBtn: "Fill example"
+    },
+    invoice: {
+      number: "Invoice No.", date: "Issue Date", valid: "Due Date", payment: "Payment Terms", notes: "Notes",
+      supLegend: "From (My Company · Supplier)", cliLegend: "Bill To (Client · Customer)",
+      numberPh: "INV-2026-001", notesPh: "e.g. FOB Busan. Payment by bank transfer within 30 days.", exampleBtn: "Fill English example"
+    }
+  };
+
+  var PAPER_LABELS_KO = {
+    quote: { title: "견 적 서", supHead: "공 급 자", cliHead: "공급받는자", notesTitle: "비고 / 특약사항", closing: "상기와 같이 견적합니다.", stampLabel: "공급자", stampCaption: "공급자 서명·날인", stampAlt: "공급자 도장" },
+    statement: { title: "거 래 명 세 표", supHead: "공 급 자", cliHead: "공급받는자", notesTitle: "비고 / 특약사항", closing: "위와 같이 거래명세표를 발행합니다.", stampLabel: "공급자", stampCaption: "공급자 서명·날인", stampAlt: "공급자 도장" },
+    po: { title: "발 주 서", supHead: "발주자 (당사)", cliHead: "공급자 (수신처)", notesTitle: "비고 / 납품장소·특약사항", closing: "위와 같이 발주합니다.", stampLabel: "발주자", stampCaption: "발주자 서명·날인", stampAlt: "발주자 도장" },
+    invoice: { title: "INVOICE", supHead: "From", cliHead: "Bill To", notesTitle: "Notes", closing: "Thank you for your business.", stampLabel: "SIGN", stampCaption: "Authorized Signature", stampAlt: "Authorized signature stamp" }
+  };
+  var PAPER_LABELS_EN = {
+    quote: { title: "QUOTATION", supHead: "SUPPLIER", cliHead: "CUSTOMER", notesTitle: "Notes / Special Terms", closing: "We hereby quote as above.", stampLabel: "SUPPLIER", stampCaption: "Supplier Signature / Seal", stampAlt: "Supplier stamp" },
+    statement: { title: "STATEMENT", supHead: "SUPPLIER", cliHead: "CUSTOMER", notesTitle: "Notes / Special Terms", closing: "We hereby issue this statement as above.", stampLabel: "SUPPLIER", stampCaption: "Supplier Signature / Seal", stampAlt: "Supplier stamp" },
+    po: { title: "PURCHASE ORDER", supHead: "BUYER (MY COMPANY)", cliHead: "SUPPLIER (RECIPIENT)", notesTitle: "Notes / Delivery Location & Terms", closing: "We hereby place the order as above.", stampLabel: "BUYER", stampCaption: "Buyer Signature / Seal", stampAlt: "Buyer stamp" },
+    invoice: { title: "INVOICE", supHead: "From", cliHead: "Bill To", notesTitle: "Notes", closing: "Thank you for your business.", stampLabel: "SIGN", stampCaption: "Authorized Signature", stampAlt: "Authorized signature stamp" }
+  };
 
   function defaultState() {
     return {
@@ -302,14 +340,14 @@
       var tr = document.createElement("tr");
       tr.setAttribute("data-id", it.id);
       tr.innerHTML =
-        '<td><input type="text" class="it-name" placeholder="품명" aria-label="품명"></td>' +
-        '<td><input type="text" class="it-spec" placeholder="규격" aria-label="규격"></td>' +
-        '<td class="num"><input type="number" class="it-qty" min="0" step="any" inputmode="decimal" placeholder="0" aria-label="수량"></td>' +
-        '<td class="num"><input type="number" class="it-price" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="단가"></td>' +
+        '<td><input type="text" class="it-name" placeholder="' + t('품명') + '" aria-label="' + t('품명') + '"></td>' +
+        '<td><input type="text" class="it-spec" placeholder="' + t('규격') + '" aria-label="' + t('규격') + '"></td>' +
+        '<td class="num"><input type="number" class="it-qty" min="0" step="any" inputmode="decimal" placeholder="0" aria-label="' + t('수량') + '"></td>' +
+        '<td class="num"><input type="number" class="it-price" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="' + t('단가') + '"></td>' +
         '<td class="calc js-supply">0</td>' +
         '<td class="calc js-tax">0</td>' +
-        '<td><input type="text" class="it-note" placeholder="비고" aria-label="비고"></td>' +
-        '<td><button type="button" class="row-del" title="행 삭제" aria-label="행 삭제">×</button></td>';
+        '<td><input type="text" class="it-note" placeholder="' + t('비고') + '" aria-label="' + t('비고') + '"></td>' +
+        '<td><button type="button" class="row-del" title="' + t('행 삭제') + '" aria-label="' + t('행 삭제') + '">×</button></td>';
       tr.querySelector(".it-name").value = it.name || "";
       tr.querySelector(".it-spec").value = it.spec || "";
       tr.querySelector(".it-qty").value = it.qty || "";
@@ -348,30 +386,33 @@
   }
 
   function renderPaper() {
-    var t = state.docType;
-    var isQuote = t === "quote";
-    var isStatement = t === "statement";
-    var isPo = t === "po";
-    var isInvoice = t === "invoice";
+    var docType = state.docType;
+    var isInvoice = docType === "invoice";
+    var en = isEn();
+    var paperEn = en || isInvoice;
     var cur = effectiveCurrency();
     var scale = cur === "USD" ? 100 : 1;
 
     var paper = $("paper");
-    if (paper) paper.classList.toggle("lang-en", isInvoice);
+    if (paper) paper.classList.toggle("lang-en", paperEn);
 
-    $("pDocTitle").textContent = isInvoice ? "INVOICE" : (isPo ? "발 주 서" : (isStatement ? "거 래 명 세 표" : "견 적 서"));
-    $("pNumberLabel").textContent = isInvoice ? "Invoice No." : (isPo ? "발주번호" : (isStatement ? "거래번호" : "견적번호"));
+    var TL = (en ? TYPE_LABELS_EN : TYPE_LABELS)[docType] || (en ? TYPE_LABELS_EN.quote : TYPE_LABELS.quote);
+    var PL = (paperEn ? PAPER_LABELS_EN : PAPER_LABELS_KO)[docType] || (paperEn ? PAPER_LABELS_EN.quote : PAPER_LABELS_KO.quote);
+    if (isInvoice) PL = PAPER_LABELS_EN.invoice;
+
+    $("pDocTitle").textContent = PL.title;
+    $("pNumberLabel").textContent = TL.number;
     $("pNumber").textContent = state.meta.number || "-";
-    $("pDateLabel").textContent = isInvoice ? "Issue Date" : (isPo ? "발주일" : "작성일");
-    $("pValidLabel").textContent = isInvoice ? "Due Date" : (isPo ? "납기요청일" : (isStatement ? "납품일 / 거래일" : "견적 유효기간"));
-    $("pPaymentLabel").textContent = isInvoice ? "Payment Terms" : "결제조건";
+    $("pDateLabel").textContent = TL.date;
+    $("pValidLabel").textContent = TL.valid;
+    $("pPaymentLabel").textContent = TL.payment;
     $("pDate").textContent = state.meta.date || "-";
     $("pValid").textContent = state.meta.validUntil || "-";
     $("pPayment").textContent = state.meta.payment || "-";
 
-    $("pSupHead").textContent = isInvoice ? "From" : (isPo ? "발주자 (당사)" : "공 급 자");
-    $("pCliHead").textContent = isInvoice ? "Bill To" : (isPo ? "공급자 (수신처)" : "공급받는자");
-    var partyLabels = isInvoice ? PARTY_LABELS_EN : PARTY_LABELS_KO;
+    $("pSupHead").textContent = PL.supHead;
+    $("pCliHead").textContent = PL.cliHead;
+    var partyLabels = paperEn ? PARTY_LABELS_EN : PARTY_LABELS_KO;
     document.querySelectorAll(".party-table th[data-role]").forEach(function (th) {
       var role = th.getAttribute("data-role");
       if (partyLabels[role]) th.textContent = partyLabels[role];
@@ -391,13 +432,13 @@
     setText("pCliTel", state.client.tel);
     setText("pCliEmail", state.client.email);
 
-    $("pThName").textContent = isInvoice ? "Description" : "품명";
-    $("pThSpec").textContent = isInvoice ? "Spec" : "규격";
-    $("pThQty").textContent = isInvoice ? "Qty" : "수량";
-    $("pThPrice").textContent = isInvoice ? "Unit Price" : "단가";
-    $("pThSupply").textContent = isInvoice ? "Amount" : "공급가액";
-    $("pThTax").textContent = isInvoice ? "Tax" : "세액";
-    $("pThNote").textContent = isInvoice ? "Note" : "비고";
+    $("pThName").textContent = paperEn ? "Description" : "품명";
+    $("pThSpec").textContent = paperEn ? "Spec" : "규격";
+    $("pThQty").textContent = paperEn ? "Qty" : "수량";
+    $("pThPrice").textContent = paperEn ? "Unit Price" : "단가";
+    $("pThSupply").textContent = paperEn ? "Amount" : "공급가액";
+    $("pThTax").textContent = paperEn ? "Tax" : "세액";
+    $("pThNote").textContent = paperEn ? "Note" : "비고";
 
     var tbody = $("pItems");
     tbody.innerHTML = "";
@@ -422,22 +463,24 @@
     if (!shown) {
       var trEmpty = document.createElement("tr");
       trEmpty.className = "empty-row";
-      trEmpty.innerHTML = '<td colspan="8">' + (isInvoice ? "No items yet." : "품목을 입력해 주세요.") + '</td>';
+      trEmpty.innerHTML = '<td colspan="8">' + (paperEn ? "No items yet." : "품목을 입력해 주세요.") + '</td>';
       tbody.appendChild(trEmpty);
     }
 
     var totals = calcAll(cur);
     $("pSumSupply").textContent = fmtAmount(totals.supply, cur);
     $("pSumTax").textContent = fmtAmount(totals.tax, cur);
-    $("pVatNote").textContent = isInvoice ? (state.vatIncluded ? "Included (10%)" : "Excluded (10%)") : (state.vatIncluded ? "포함 (10%)" : "별도 (10%)");
-    $("pLabSupply").textContent = isInvoice ? "Subtotal" : "공급가액 합계";
-    $("pLabTax").textContent = isInvoice ? "Tax / VAT" : "세액 합계";
-    $("pLabVat").textContent = isInvoice ? "VAT" : "부가세";
-    $("pGrandLabel").textContent = isInvoice ? "TOTAL" : "합계금액";
+    $("pVatNote").textContent = paperEn
+      ? (state.vatIncluded ? "Included (10%)" : "Excluded (10%)")
+      : (state.vatIncluded ? "포함 (10%)" : "별도 (10%)");
+    $("pLabSupply").textContent = paperEn ? "Subtotal" : "공급가액 합계";
+    $("pLabTax").textContent = paperEn ? "Tax / VAT" : "세액 합계";
+    $("pLabVat").textContent = paperEn ? "VAT" : "부가세";
+    $("pGrandLabel").textContent = paperEn ? "TOTAL" : "합계금액";
     $("pGrand").textContent = money(totals.total, cur);
 
     var wordText;
-    if (isInvoice) {
+    if (paperEn) {
       if (cur === "USD") {
         if (totals.total <= 0) {
           wordText = "SAY TOTAL: USD 0.00";
@@ -454,15 +497,15 @@
     }
     $("pGrandWord").textContent = wordText;
 
-    $("pNotesTitle").textContent = isInvoice ? "Notes" : (isPo ? "비고 / 납품장소·특약사항" : "비고 / 특약사항");
-    $("pNotes").textContent = state.meta.notes && state.meta.notes.trim() ? state.meta.notes : (isInvoice ? "—" : "특이사항 없음");
-    $("pClosing").textContent = isInvoice ? "Thank you for your business." : (isPo ? "위와 같이 발주합니다." : (isStatement ? "위와 같이 거래명세표를 발행합니다." : "상기와 같이 견적합니다."));
+    $("pNotesTitle").textContent = PL.notesTitle;
+    $("pNotes").textContent = state.meta.notes && state.meta.notes.trim() ? state.meta.notes : (paperEn ? "—" : "특이사항 없음");
+    $("pClosing").textContent = PL.closing;
 
-    $("pStampLabel").textContent = isInvoice ? "SIGN" : (isPo ? "발주자" : "공급자");
-    $("pStampCaption").textContent = isInvoice ? "Authorized Signature" : (isPo ? "발주자 서명·날인" : "공급자 서명·날인");
+    $("pStampLabel").textContent = PL.stampLabel;
+    $("pStampCaption").textContent = PL.stampCaption;
 
     var img = $("pStampImg");
-    img.alt = isInvoice ? "Authorized signature stamp" : (isPo ? "발주자 도장" : "공급자 도장");
+    img.alt = PL.stampAlt;
     if (state.stamp.data) {
       img.src = state.stamp.data;
       img.hidden = false;
@@ -474,10 +517,10 @@
     var supName = (state.supplier.name || "").trim();
     var supBiz = (state.supplier.biz || "").trim();
     $("pFootLeft").textContent = supName
-      ? (supName + (supBiz ? (isInvoice ? " · Business No. " : " · 사업자등록번호 ") + supBiz : ""))
-      : (isInvoice ? "Created with Free Invoice Maker" : "무료 견적서·거래명세표 메이커에서 작성");
+      ? (supName + (supBiz ? (paperEn ? " · Business No. " : " · 사업자등록번호 ") + supBiz : ""))
+      : (paperEn ? "Created with Free Quote Maker" : "무료 견적서·거래명세표 메이커에서 작성");
     $("pFootRight").textContent = state.meta.number
-      ? (isInvoice ? "Invoice No. " : (isPo ? "발주번호 " : (isStatement ? "거래번호 " : "견적번호 "))) + state.meta.number
+      ? TL.number + " " + state.meta.number
       : "";
 
     fitPreview();
@@ -496,7 +539,7 @@
     var scale = Math.min(1, avail / paperW);
     paper.style.transform = "scale(" + scale + ")";
     sizer.style.height = Math.ceil(paperH * scale) + "px";
-    if (info) info.textContent = "화면 배율 " + Math.round(scale * 100) + "%";
+    if (info) info.textContent = t("화면 배율 {n}%", { n: Math.round(scale * 100) });
   }
 
   /* ---------------- 도장/직인 ---------------- */
@@ -507,12 +550,12 @@
     if (state.stamp.data) {
       var img = document.createElement("img");
       img.src = state.stamp.data;
-      img.alt = "도장 미리보기";
+      img.alt = t("도장 미리보기");
       box.appendChild(img);
     } else {
       var span = document.createElement("span");
       span.className = "empty";
-      span.innerHTML = "도장<br>없음";
+      span.innerHTML = isEn() ? "No<br>stamp" : "도장<br>없음";
       box.appendChild(span);
     }
   }
@@ -557,8 +600,8 @@
 
   function loadStampImage(file) {
     if (!file) return;
-    if (!/^image\//.test(file.type)) { showToast("이미지 파일(PNG/JPG)만 업로드할 수 있습니다."); return; }
-    if (file.size > 6 * 1024 * 1024) { showToast("이미지는 6MB 이하만 업로드할 수 있습니다."); return; }
+    if (!/^image\//.test(file.type)) { showToast(t("이미지 파일(PNG/JPG)만 업로드할 수 있습니다.")); return; }
+    if (file.size > 6 * 1024 * 1024) { showToast(t("이미지는 6MB 이하만 업로드할 수 있습니다.")); return; }
     var reader = new FileReader();
     reader.onload = function () {
       var img = new Image();
@@ -578,9 +621,9 @@
         renderStampPreview();
         renderPaper();
         scheduleSave();
-        showToast("도장 이미지를 적용했습니다.");
+        showToast(t("도장 이미지를 적용했습니다."));
       };
-      img.onerror = function () { showToast("이미지를 읽지 못했습니다. 다른 파일을 시도해 주세요."); };
+      img.onerror = function () { showToast(t("이미지를 읽지 못했습니다. 다른 파일을 시도해 주세요.")); };
       img.src = reader.result;
     };
     reader.readAsDataURL(file);
@@ -596,11 +639,24 @@
     showToast._timer = setTimeout(function () { t.classList.remove("show"); }, 2200);
   }
 
-  function setSaveStatus(text, ok) {
+  var saveState = { kind: "auto", time: "" };
+
+  function renderSaveStatus() {
     var el = $("saveStatus");
     if (!el) return;
+    var text, ok = false;
+    if (saveState.kind === "saved") { text = t("저장됨 {time}", { time: saveState.time }); ok = true; }
+    else if (saveState.kind === "fail") { text = t("저장 실패 (저장 공간 부족)"); }
+    else if (saveState.kind === "reset") { text = t("초기화됨"); }
+    else { text = t("자동 임시저장 켜짐"); }
     el.textContent = text;
-    el.classList.toggle("on", !!ok);
+    el.classList.toggle("on", ok);
+  }
+
+  function setSaveStatus(kind, time) {
+    saveState.kind = kind;
+    saveState.time = time || "";
+    renderSaveStatus();
   }
 
   function nowTime() {
@@ -611,11 +667,11 @@
   function saveNow(silent) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      setSaveStatus("저장됨 " + nowTime(), true);
-      if (!silent) showToast("현재 내용을 임시저장했습니다.");
+      setSaveStatus("saved", nowTime());
+      if (!silent) showToast(t("현재 내용을 임시저장했습니다."));
     } catch (e) {
-      setSaveStatus("저장 실패 (저장 공간 부족)", false);
-      if (!silent) showToast("브라우저 저장 공간이 부족해 저장하지 못했습니다.");
+      setSaveStatus("fail");
+      if (!silent) showToast(t("브라우저 저장 공간이 부족해 저장하지 못했습니다."));
     }
   }
 
@@ -628,19 +684,19 @@
     var raw = null;
     try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) { raw = null; }
     if (!raw) {
-      if (showMsg) showToast("저장된 임시저장 내용이 없습니다.");
+      if (showMsg) showToast(t("저장된 임시저장 내용이 없습니다."));
       return false;
     }
     try {
       state = normalizeState(JSON.parse(raw));
     } catch (e) {
-      if (showMsg) showToast("저장된 데이터를 읽지 못했습니다.");
+      if (showMsg) showToast(t("저장된 데이터를 읽지 못했습니다."));
       return false;
     }
     syncEditorFromState();
     applyDocTypeUI();
     renderPaper();
-    if (showMsg) showToast("임시저장 내용을 불러왔습니다.");
+    if (showMsg) showToast(t("임시저장 내용을 불러왔습니다."));
     return true;
   }
 
@@ -651,15 +707,20 @@
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
     var d = new Date();
-    var namePrefix = { quote: "견적서", statement: "거래명세표", po: "발주서", invoice: "영문인보이스" }[state.docType] || "견적서";
-    var name = namePrefix + "_임시저장_" + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + ".json";
+    var namePrefix = isEn()
+      ? ({ quote: "quote", statement: "statement", po: "purchase-order", invoice: "invoice" }[state.docType] || "quote")
+      : ({ quote: "견적서", statement: "거래명세표", po: "발주서", invoice: "영문인보이스" }[state.docType] || "견적서");
+    var datePart = d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+    var name = isEn()
+      ? t("{p}_임시저장_{date}.json", { p: namePrefix, date: datePart })
+      : namePrefix + "_임시저장_" + datePart + ".json";
     a.href = url;
     a.download = name;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-    showToast("JSON 파일로 내보냈습니다: " + name);
+    showToast(t("JSON 파일로 내보냈습니다: {name}", { name: name }));
   }
 
   function importJSON(file) {
@@ -673,9 +734,9 @@
         applyDocTypeUI();
         renderPaper();
         saveNow(true);
-        showToast("JSON 파일을 불러왔습니다.");
+        showToast(t("JSON 파일을 불러왔습니다."));
       } catch (e) {
-        showToast("JSON 파일을 읽지 못했습니다. 이 도구에서 내보낸 파일인지 확인하세요.");
+        showToast(t("JSON 파일을 읽지 못했습니다. 이 도구에서 내보낸 파일인지 확인하세요."));
       }
     };
     reader.readAsText(file);
@@ -683,15 +744,15 @@
 
   /* ---------------- 문서 종류 UI ---------------- */
   function applyDocTypeUI() {
-    var t = state.docType;
+    var docType = state.docType;
     Object.keys(TYPE_BTN).forEach(function (k) {
       var b = $(TYPE_BTN[k]);
       if (!b) return;
-      var on = k === t;
+      var on = k === docType;
       b.classList.toggle("active", on);
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
-    var L = TYPE_LABELS[t] || TYPE_LABELS.quote;
+    var L = (isEn() ? TYPE_LABELS_EN : TYPE_LABELS)[docType] || (isEn() ? TYPE_LABELS_EN.quote : TYPE_LABELS.quote);
     var setLabel = function (id, text) { var el = $(id); if (el) el.textContent = text; };
     setLabel("metaNumberLabel", L.number);
     setLabel("metaDateLabel", L.date);
@@ -704,17 +765,19 @@
     var notesEl = $("metaNotes"); if (notesEl) notesEl.placeholder = L.notesPh;
     var exBtn = $("btnExample"); if (exBtn) exBtn.textContent = L.exampleBtn;
 
-    var isInvoice = t === "invoice";
+    var isInvoice = docType === "invoice";
     var curField = $("fieldCurrency");
     if (curField) curField.hidden = !isInvoice;
     var cur = effectiveCurrency();
     var thPrice = $("thItemPrice");
-    if (thPrice) thPrice.textContent = isInvoice ? (cur === "USD" ? "단가($)" : "단가(₩)") : "단가(원)";
+    if (thPrice) thPrice.textContent = isEn()
+      ? (cur === "USD" ? "Unit price ($)" : "Unit price (₩)")
+      : (isInvoice ? (cur === "USD" ? "단가($)" : "단가(₩)") : "단가(원)");
     document.querySelectorAll("#itemsEditor .it-price").forEach(function (el) {
       el.setAttribute("step", cur === "USD" ? "any" : "1");
     });
     var paper = $("paper");
-    if (paper) paper.classList.toggle("lang-en", isInvoice);
+    if (paper) paper.classList.toggle("lang-en", isEn() || isInvoice);
   }
 
   function setDocType(type) {
@@ -729,10 +792,11 @@
 
   /* ---------------- 예시/초기화 ---------------- */
   function fillExample() {
-    var t = state.docType;
+    var docType = state.docType;
+    var en = isEn();
     var ex = defaultState();
-    ex.docType = t;
-    if (t === "invoice") {
+    ex.docType = docType;
+    if (docType === "invoice") {
       ex.currency = "USD";
       ex.supplier = {
         name: "Daehan Precision Co., Ltd.", ceo: "Gildong Hong", biz: "123-45-67890",
@@ -756,6 +820,32 @@
         { id: uid(), name: "Hex Bolt Set", spec: "M8×30 (nut & washer incl.)", qty: "100", price: "0.35", note: "" }
       ];
       ex.stamp = { data: makeTextStamp("Daehan"), text: "Daehan" };
+    } else if (en) {
+      ex.currency = "KRW";
+      ex.supplier = {
+        name: "Daehan Precision Co., Ltd.", ceo: "Gildong Hong", biz: "123-45-67890",
+        addr: "123 Sanup-ro, Danwon-gu, Ansan-si, Gyeonggi-do, Korea", tel: "+82-31-123-4567", email: "sales@daehan.example"
+      };
+      ex.client = {
+        name: "Happy Manufacturing Inc.", ceo: "John Kim", biz: "234-56-78901",
+        addr: "45 Gasan Digital 1-ro, Geumcheon-gu, Seoul, Korea", tel: "+82-2-123-4567", email: "buyer@happy.example"
+      };
+      ex.meta = {
+        number: docType === "po" ? "PO-2026-001" : "Q-2026-001",
+        date: todayISO(),
+        validUntil: addDaysISO(todayISO(), 14),
+        payment: "Net 30 days after delivery",
+        notes: docType === "po"
+          ? "Delivery to: 123 Sanup-ro, Danwon-gu, Ansan-si, Gyeonggi-do (Daehan Precision Plant 1)\nShipping included. Prices exclude VAT.\nDelivery: within 7 days of order."
+          : "Shipping included. Prices exclude VAT.\nDelivery: within 7 days of order."
+      };
+      ex.vatIncluded = false;
+      ex.items = [
+        { id: uid(), name: "Aluminum Bracket", spec: "AL6061, t=5mm", qty: "20", price: "12500", note: "Drawing No.1" },
+        { id: uid(), name: "Stainless Steel Shaft", spec: "SUS304, Ø12×200", qty: "10", price: "18000", note: "" },
+        { id: uid(), name: "Hex Bolt Set", spec: "M8×30 (nut & washer incl.)", qty: "100", price: "350", note: "" }
+      ];
+      ex.stamp = { data: makeTextStamp("Daehan Precision"), text: "Daehan Precision" };
     } else {
       ex.currency = "KRW";
       ex.supplier = {
@@ -767,11 +857,11 @@
         addr: "서울특별시 금천구 가산디지털1로 45", tel: "02-123-4567", email: "buyer@happy.example"
       };
       ex.meta = {
-        number: t === "po" ? "PO-2026-001" : "Q-2026-001",
+        number: docType === "po" ? "PO-2026-001" : "Q-2026-001",
         date: todayISO(),
         validUntil: addDaysISO(todayISO(), 14),
         payment: "납품 후 30일 이내 현금 결제",
-        notes: t === "po"
+        notes: docType === "po"
           ? "납품장소: 경기도 안산시 단원구 산업로 123 (대한정밀 1공장)\n운송비 포함. 상기 금액은 부가세 별도 기준입니다.\n납기: 발주일로부터 7일 이내."
           : "운송비 포함. 상기 금액은 부가세 별도 기준입니다.\n납기: 발주 후 7일 이내."
       };
@@ -788,18 +878,29 @@
     applyDocTypeUI();
     renderPaper();
     saveNow(true);
-    showToast(t === "invoice" ? "영문 인보이스 예시를 입력했습니다. 자유롭게 수정해 보세요." : (t === "po" ? "발주서 예시를 입력했습니다. 자유롭게 수정해 보세요." : "예시 데이터를 입력했습니다. 자유롭게 수정해 보세요."));
+    showToast(docType === "invoice"
+      ? t("영문 인보이스 예시를 입력했습니다. 자유롭게 수정해 보세요.")
+      : (docType === "po" ? t("발주서 예시를 입력했습니다. 자유롭게 수정해 보세요.") : t("예시 데이터를 입력했습니다. 자유롭게 수정해 보세요.")));
   }
 
   function resetAll() {
-    if (!window.confirm("입력한 모든 내용을 지우고 처음 상태로 초기화할까요?")) return;
+    if (!window.confirm(t("입력한 모든 내용을 지우고 처음 상태로 초기화할까요?"))) return;
     state = defaultState();
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
     syncEditorFromState();
     applyDocTypeUI();
     renderPaper();
-    setSaveStatus("초기화됨", false);
-    showToast("모든 내용을 초기화했습니다.");
+    setSaveStatus("reset");
+    showToast(t("모든 내용을 초기화했습니다."));
+  }
+
+  function refreshAfterLangChange() {
+    readEditorToState();
+    readItemsFromEditor();
+    syncEditorFromState();
+    applyDocTypeUI();
+    renderPaper();
+    renderSaveStatus();
   }
 
   /* ---------------- 이벤트 연결 ---------------- */
@@ -903,13 +1004,13 @@
     // 도장
     $("btnMakeStamp").addEventListener("click", function () {
       var name = $("stampText").value.trim();
-      if (!name) { showToast("직인에 새길 이름을 먼저 입력해 주세요."); $("stampText").focus(); return; }
+      if (!name) { showToast(t("직인에 새길 이름을 먼저 입력해 주세요.")); $("stampText").focus(); return; }
       state.stamp.text = name;
       state.stamp.data = makeTextStamp(name);
       renderStampPreview();
       renderPaper();
       scheduleSave();
-      showToast("텍스트 직인을 만들었습니다.");
+      showToast(t("텍스트 직인을 만들었습니다."));
     });
     $("fileStamp").addEventListener("change", function (e) {
       var f = e.target.files && e.target.files[0];
@@ -921,8 +1022,10 @@
       renderStampPreview();
       renderPaper();
       scheduleSave();
-      showToast("도장을 제거했습니다.");
+      showToast(t("도장을 제거했습니다."));
     });
+
+    document.addEventListener("rttp:langchange", refreshAfterLangChange);
 
     // 창 크기 변경 시 미리보기 배율 재계산
     var resizeTimer = null;
@@ -951,9 +1054,8 @@
       syncEditorFromState();
       applyDocTypeUI();
       renderPaper();
-    } else {
-      setSaveStatus("자동 임시저장 켜짐", false);
     }
+    setSaveStatus("auto");
     // 폰트 로딩 후 배율 보정
     setTimeout(fitPreview, 200);
     setTimeout(fitPreview, 800);

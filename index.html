@@ -74,6 +74,11 @@
       <a href="about.html">소개</a>
       <a href="contact.html">문의</a>
     </nav>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KO</button>
+      <span class="lang-sep" aria-hidden="true"></span>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+    </div>
   </div>
 </header>
 
@@ -433,6 +438,7 @@
 
 <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
 
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
